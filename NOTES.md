@@ -55,3 +55,20 @@ Offset pagination can jump to a page, but inserts or removals in changing data c
 The numbered pagination uses a labeled navigation region and marks the current page. The infinite-scroll page should keep its “Load more” fallback available while more products remain.
 
 I tested the pages in a desktop browser. A phone-sized layout check is still to be done.
+
+## Cache observation Week9 Day 5:
+
+- Query: `["products", "infinite", {"view":"load-more"}]`
+- Devtools status: Fresh
+- Observers: 1
+- Switching away and back: the page appeared to reload; the query was still fresh when checked.
+- Last updated: 3:28:14 PM
+
+- Query observed: `["products", "infinite", {"view":"load-more"}]`
+- While the Load more page was open, the query was **Fresh** with **1 observer**.
+- The query's `gcTime` was `300000` ms (5 minutes).
+- After navigating away, the query became **Inactive** with **0 observers**. It remained in the cache and was also **Stale**.
+- Switching to another browser tab and returning made the page appear to reload, but the query was still Fresh when checked. I could not confirm whether it refetched.
+- Returning to the Load more page made its query active again and refreshed the data; Devtools showed Fresh, 1 observer, last updated at 3:57:42 PM.
+- After switching to another tab and returning, the Load more query was Stale and its Last Updated time remained 4:00:09 PM; no refetch was visible.
+- Reconnect trigger: while the Load More query was stale, going offline and then back online started a fetch.
